@@ -18,6 +18,10 @@ CSS
 JavaScript
 👥 Equipe
 
+- Daniel Barbosa
+- Vínicius
+- Gabriel Marques
+
 Projeto desenvolvido por nosso grupo para fins acadêmicos.
 
 🚀 Como executar
