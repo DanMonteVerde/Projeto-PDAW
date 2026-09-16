@@ -12,6 +12,7 @@ Preço
 Tamanho
 Imagem
 Descrição
+
 🛠️ Tecnologias
 HTML
 CSS
