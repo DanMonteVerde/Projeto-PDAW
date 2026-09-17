@@ -63,11 +63,11 @@ body {
 }
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(22,32,47,.12);
+  box-shadow: 0 10px 24px #ff6a007a;
 }
 .capa {
   height: 250px;
-  width: 100%;
+  width: 75%;
   background: linear-gradient(135deg, #1f4fd8, #7aa2f7);
 }
 .capa img{
