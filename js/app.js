@@ -1,6 +1,13 @@
 // Mural da Turma — incremento da aula de 23/09
 // Carregado com defer: quando este código roda, o HTML já está pronto.
 
+const tenis1 = 150
+const tenis2 = 150
+const tenis3 = 150
+const tenis4 = 150
+const tenis5 = 150
+const tenis6 = 150
+
 // 1. Constantes: valores que não mudam durante a execução
 const NOME_DO_MURAL = 'Mural da Turma';
 const anoAtual = new Date().getFullYear();
