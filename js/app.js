@@ -21,22 +21,22 @@ const tenis6 = 150
 
 // Cada item escreve o próprio valor na tela, com string formatada
 document.getElementById("valTenis1").textContent = `BRL ${tenis1.toFixed(2)}`;
-document.getElementById("usdTenis1").textContent = `USD ${(tenis1 * cotacaoDolar).toFixed(2)}`;
+document.getElementById("usdTenis1").textContent = `USD ${(tenis1 / cotacaoDolar).toFixed(2)}`;
 
 document.getElementById("valTenis2").textContent = `BRL ${tenis2.toFixed(2)}`;
-document.getElementById("usdTenis2").textContent = `USD ${(tenis2 * cotacaoDolar).toFixed(2)}`;
+document.getElementById("usdTenis2").textContent = `USD ${(tenis2 / cotacaoDolar).toFixed(2)}`;
 
 document.getElementById("valTenis3").textContent = `BRL ${tenis3.toFixed(2)}`;
-document.getElementById("usdTenis3").textContent = `USD ${(tenis3 * cotacaoDolar).toFixed(2)}`;
+document.getElementById("usdTenis3").textContent = `USD ${(tenis3 / cotacaoDolar).toFixed(2)}`;
 
 document.getElementById("valTenis4").textContent = `BRL ${tenis4.toFixed(2)}`;
-document.getElementById("usdTenis4").textContent = `USD ${(tenis4 * cotacaoDolar).toFixed(2)}`;
+document.getElementById("usdTenis4").textContent = `USD ${(tenis4 / cotacaoDolar).toFixed(2)}`;
 
 document.getElementById("valTenis5").textContent = `BRL ${tenis5.toFixed(2)}`;
-document.getElementById("usdTenis5").textContent = `USD ${(tenis5 * cotacaoDolar).toFixed(2)}`;
+document.getElementById("usdTenis5").textContent = `USD ${(tenis5 / cotacaoDolar).toFixed(2)}`;
 
 document.getElementById("valTenis6").textContent = `BRL ${tenis6.toFixed(2)}`;
-document.getElementById("usdTenis6").textContent = `USD ${(tenis6 * cotacaoDolar).toFixed(2)}`;
+document.getElementById("usdTenis6").textContent = `USD ${(tenis6 / cotacaoDolar).toFixed(2)}`;
 
 // 3. let: o texto depende do total, então é decidido abaixo
 let mensagem;
