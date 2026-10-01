@@ -9,7 +9,18 @@ const anoAtual = new Date().getFullYear();
 const cards = document.querySelectorAll('.card');
 const totalDeProjetos = cards.length;
 
-let cotacaoDolar = Number(window.prompt("Qual a cotação do dólar hoje? (ex.: 5.40)"));
+let cotacaoDolar = 5.40;
+
+const digitado = window.prompt("Qual a cotação do dólar hoje? (ex.: 5,40)");
+
+if (digitado !== null) {                              // null = clicou em Cancelar
+  const valor = Number(digitado.replace(",", "."));   // aceita vírgula ou ponto
+  if (valor > 0) {
+    cotacaoDolar = valor;
+  } else {
+    window.alert(`Valor inválido. Usando a cotação padrão: ${cotacaoDolar.toFixed(2)}`);
+  }
+}
 
 // Preço em reais: UMA variável para cada item
 const tenis1 = 150
