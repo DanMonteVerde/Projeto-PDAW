@@ -24,11 +24,11 @@ if (digitado !== null) {                              // null = clicou em Cancel
 
 // Preço em reais: UMA variável para cada item
 const tenis1 = 150
-const tenis2 = 150
-const tenis3 = 150
-const tenis4 = 150
-const tenis5 = 150
-const tenis6 = 150
+const tenis2 = 200
+const tenis3 = 250
+const tenis4 = 100
+const tenis5 = 350
+const tenis6 = 400
 
 function atualizarPrecos(){
 
