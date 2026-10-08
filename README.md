@@ -38,7 +38,7 @@ Projeto em desenvolvimento.
  
 Loja de tênis para todos os tipos de eleitores 🔫⭐.
  
-![Tela inicial](docs/)
+![Tela inicial](docs/img/Captura%20de%20tela%202026-10-07%20214516.png)
  
 ## Integrantes
  
