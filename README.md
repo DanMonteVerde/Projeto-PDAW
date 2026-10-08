@@ -46,7 +46,7 @@ Loja de tênis para todos os tipos de eleitores 🔫⭐.
 |------|----------------|------------------|
 | Daniel  | @ana-dev       | Estrutura HTML   |
 | Vinicius | @ViniciusPereto     | Estilos CSS      |
-| Gabriel | @caio-web      | Estilos CSS      |
+| Gabriel | @mxrks-ops    | Estilos CSS      |
  
 ## Tecnologias
  
