@@ -32,3 +32,42 @@ Execute o arquivo index.html no navegador.
 📌 Status
 
 Projeto em desenvolvimento.
+
+
+# Nome do Projeto
+ 
+Frase curta dizendo o que a aplicação faz e para quem.
+ 
+![Tela inicial](docs/img/tela-inicial.png)
+ 
+## Integrantes
+ 
+| Nome | Usuário GitHub | Responsabilidade |
+|------|----------------|------------------|
+| Ana  | @ana-dev       | Estrutura HTML   |
+| Caio | @caio-web      | Estilos CSS      |
+ 
+## Tecnologias
+ 
+- HTML5
+- CSS3
+- JavaScript
+ 
+## Como executar
+ 
+1. Clone o repositório: `git clone ENDERECO-DO-REPOSITORIO`
+2. Abra a pasta no VS Code
+3. Clique com o botão direito em `index.html` e escolha **Open with Live Server**
+ 
+## Estrutura de pastas
+ 
+projeto/ ├── index.html ├── css/ ├── js/ ├── img/ └── docs/
+
+ 
+## Andamento
+ 
+- [x] Estrutura das páginas
+- [x] Estilos principais
+- [ ] Conversão de valores com JavaScript
+ 
+> O quadro de tarefas completo está na aba **Projects** do repositório.
