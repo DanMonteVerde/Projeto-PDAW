@@ -1,4 +1,4 @@
-👟 Catálogo de Tênis
+# 👟 Catálogo de Tênis
 
 Este projeto consiste em um catálogo de tênis, desenvolvido pelo nosso grupo com o objetivo de apresentar diferentes modelos de forma simples e organizada.
 
