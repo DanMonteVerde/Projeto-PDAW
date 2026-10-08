@@ -44,8 +44,9 @@ Loja de tênis para todos os tipos de eleitores 🔫⭐.
  
 | Nome | Usuário GitHub | Responsabilidade |
 |------|----------------|------------------|
-| Ana  | @ana-dev       | Estrutura HTML   |
-| Caio | @caio-web      | Estilos CSS      |
+| Daniel  | @ana-dev       | Estrutura HTML   |
+| Vinicius | @ViniciusPereto     | Estilos CSS      |
+| Gabriel | @caio-web      | Estilos CSS      |
  
 ## Tecnologias
  
