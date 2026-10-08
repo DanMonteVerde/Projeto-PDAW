@@ -34,9 +34,9 @@ Execute o arquivo index.html no navegador.
 Projeto em desenvolvimento.
 
 
-# Nome do Projeto
+# 👟 Catálogo de Tênis
  
-Frase curta dizendo o que a aplicação faz e para quem.
+Loja de tênis para todos os tipos de eleitores 🔫⭐.
  
 ![Tela inicial](docs/img/tela-inicial.png)
  
