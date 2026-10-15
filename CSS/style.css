@@ -97,12 +97,6 @@ body {
   transform: scale(1.05);
 }
 
-.card:nth-child(2n) .capa {
-  background: linear-gradient(135deg, #0f766e, #5eead4);
-}
-.card:nth-child(3n) .capa {
-  background: linear-gradient(135deg, #b45309, #fbbf24);
-}
 .corpo  { flex: 1;  padding: 16px; }
 .titulo { margin: 0 0 6px;  font-size: 1.05rem; }
 .resumo { margin: 0 0 12px;  color: var(--suave); }
