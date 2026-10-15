@@ -78,3 +78,4 @@ document.querySelector('#ano').textContent = anoAtual;
 // 5. Registro para depuração
 console.log(`[${NOME_DO_MURAL}] script carregado`);
 console.table({ totalDeProjetos, anoAtual, mensagem });
+
