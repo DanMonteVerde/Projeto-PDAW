@@ -64,11 +64,11 @@ document.getElementById("btnAplicarCotacao").addEventListener("click", function 
 // 3. let: o texto depende do total, então é decidido abaixo
 let mensagem;
 if (totalDeProjetos === 0) {
-  mensagem = 'Nenhum projeto publicado ainda';
+  mensagem = 'Nenhum tênis publicado ainda';
 } else if (totalDeProjetos === 1) {
-  mensagem = '1 projeto publicado';
+  mensagem = '1 tênis publicado';
 } else {
-  mensagem = `${totalDeProjetos} projetos publicados`;
+  mensagem = `${totalDeProjetos} tênis publicados`;
 }
 
 // 4. Escrevendo na página
