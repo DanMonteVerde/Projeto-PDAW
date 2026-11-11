@@ -23,13 +23,11 @@ try {
 } catch (erro) {
     tenis = null;
 }
-
-const dunk = tenis.find(t => t.id === 1);
-
-if (dunk) {
-    dunk.imagem = "docs/img/DunkPanda.png";
+if (tenis === null) {
+    tenis = tenisIniciais;
     salvar();
 }
+
 
 function salvar(){
   localStorage.setItem(CHAVE, JSON.stringify(tenis));
