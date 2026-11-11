@@ -34,8 +34,10 @@ body {
 .busca:focus-visible {
   outline: 3px solid #FF6B00;  outline-offset: 2px;
 }
-.filtro:first-child {
-  background: #FF6B00;  color: #fff;
+.filtro.ativo {
+  background: #FF6B00;
+  color: white;
+  border-color: #FF6B00;
 }
 .busca {
   flex: 1 1 220px;  min-width: 0;

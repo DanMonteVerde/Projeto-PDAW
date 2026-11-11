@@ -106,6 +106,17 @@ document.querySelector("#ano").textContent = anoAtual;
 
 renderizarTenis();
 
+document.querySelectorAll(".filtro").forEach(botao => {
+    botao.addEventListener("click", function() {
+        categoriaAtual = this.dataset.categoria;
+
+        document.querySelectorAll(".filtro").forEach(b => b.classList.remove("ativo"));
+        this.classList.add("ativo");
+
+        renderizarTenis();
+    });
+});
+
 console.log(`[${NOME_DO_MURAL}] script carregado`);
 console.table({ totalDeTenis: tenis.length, anoAtual });
 
