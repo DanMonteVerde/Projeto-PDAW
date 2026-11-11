@@ -5,53 +5,76 @@
 const NOME_DO_MURAL = 'Mural da Turma';
 const anoAtual = new Date().getFullYear();
 
-// 2. Lendo o que já existe na página
-const cards = document.querySelectorAll('.card');
-const totalDeProjetos = cards.length;
+const CHAVE = "vitrine_tenis";
 
-let cotacaoDolar = 5.40;
+const tenisIniciais = [
+    { id: 1, nome: "Nike Dunk", marca: "Nike", preco: 150, tamanho: 42, categoria: "casual", imagem: "docs/img/DunkPanda.png" },
+    { id: 2, nome: "Adidas Samba", marca: "Adidas", preco: 200, tamanho: 42, categoria: "casual", imagem: "docs/img/samba.png" },
+    { id: 3, nome: "New Balance 550", marca: "New Balance", preco: 250, tamanho: 42, categoria: "casual", imagem: "docs/img/NB550.png" },
+    { id: 4, nome: "Adidas Campus", marca: "Adidas", preco: 100, tamanho: 42, categoria: "casual", imagem: "docs/img/adidascampus.png" },
+    { id: 5, nome: "Nike SB 58", marca: "Nike", preco: 350, tamanho: 42, categoria: "casual", imagem: "docs/img/nikeb58.png" },
+    { id: 6, nome: "Jordan 4", marca: "Jordan", preco: 400, tamanho: 42, categoria: "basquete", imagem: "docs/img/jordan4.png" }
+];
 
-const digitado = window.prompt("Qual a cotação do dólar hoje? (ex.: 5,40)");
+let tenis = JSON.parse(localStorage.getItem(CHAVE));
 
-if (digitado !== null) {                              // null = clicou em Cancelar
-  const valor = Number(digitado.replace(",", "."));   // aceita vírgula ou ponto
-  if (valor > 0) {
-    cotacaoDolar = valor;
-  } else {
-    window.alert(`Valor inválido. Usando a cotação padrão: ${cotacaoDolar.toFixed(2)}`);
-  }
+if (tenis === null) {
+  tenis = tenisIniciais;
+  salvar();
 }
 
-// Preço em reais: UMA variável para cada item
-const tenis1 = 150
-const tenis2 = 200
-const tenis3 = 250
-const tenis4 = 100
-const tenis5 = 350
-const tenis6 = 400
-
-function atualizarPrecos(){
-
-  // Cada item escreve o próprio valor na tela, com string formatada
-  document.getElementById("valTenis1").textContent = `BRL ${tenis1.toFixed(2)}`;
-  document.getElementById("usdTenis1").textContent = `USD ${(tenis1 / cotacaoDolar).toFixed(2)}`;
-
-  document.getElementById("valTenis2").textContent = `BRL ${tenis2.toFixed(2)}`;
-  document.getElementById("usdTenis2").textContent = `USD ${(tenis2 / cotacaoDolar).toFixed(2)}`;
-
-  document.getElementById("valTenis3").textContent = `BRL ${tenis3.toFixed(2)}`;
-  document.getElementById("usdTenis3").textContent = `USD ${(tenis3 / cotacaoDolar).toFixed(2)}`;
-
-  document.getElementById("valTenis4").textContent = `BRL ${tenis4.toFixed(2)}`;
-  document.getElementById("usdTenis4").textContent = `USD ${(tenis4 / cotacaoDolar).toFixed(2)}`;
-
-  document.getElementById("valTenis5").textContent = `BRL ${tenis5.toFixed(2)}`;
-  document.getElementById("usdTenis5").textContent = `USD ${(tenis5 / cotacaoDolar).toFixed(2)}`;
-
-  document.getElementById("valTenis6").textContent = `BRL ${tenis6.toFixed(2)}`;
-  document.getElementById("usdTenis6").textContent = `USD ${(tenis6 / cotacaoDolar).toFixed(2)}`;
+function salvar(){
+  localStorage.setItem(CHAVE, JSON.stringify(tenis));
 }
-atualizarPrecos();
+
+const galeria = document.querySelector(".galeria");
+const campoBusca = document.querySelector(".busca");
+
+let categoriaAtual = "todos";
+
+function renderizarTenis() {
+    const busca = campoBusca.value.toLowerCase();
+
+    const filtrados = tenis.filter(item => {
+        const categoriaCorreta =
+            categoriaAtual === "todos" || item.categoria === categoriaAtual;
+
+        const buscaCorreta =
+            item.nome.toLowerCase().includes(busca) ||
+            item.marca.toLowerCase().includes(busca);
+
+        return categoriaCorreta && buscaCorreta;
+    });
+
+    galeria.innerHTML = filtrados.map(item => `
+        <article class="card">
+            <div class="capa">
+                ${item.imagem
+                    ? `<img src="${item.imagem}" alt="${item.nome}">`
+                    : `<div>Sem imagem</div>`}
+            </div>
+
+            <div class="corpo">
+                <h2 class="titulo">${item.nome}</h2>
+                <p class="marca">${item.marca}</p>
+                <p class="preco">R$ ${item.preco.toFixed(2).replace(".", ",")}</p>
+                <p class="tamanho">Tamanho: ${item.tamanho}</p>
+                <p class="categoria">${item.categoria}</p>
+            </div>
+
+            <footer class="rodape-card">
+                <button class="excluir" data-id="${item.id}" type="button">
+                    Excluir
+                </button>
+            </footer>
+        </article>
+    `).join("");
+
+    document.querySelector("#contador").textContent =
+        `${tenis.length} tênis publicados`;
+}
+
+
 
 document.getElementById("btnAplicarCotacao").addEventListener("click", function () {
   const valor = Number(document.getElementById("campoCotacao").value);
