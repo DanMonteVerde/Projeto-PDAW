@@ -76,29 +76,4 @@ function renderizarTenis() {
 
 
 
-document.getElementById("btnAplicarCotacao").addEventListener("click", function () {
-  const valor = Number(document.getElementById("campoCotacao").value);
-  if (valor > 0) {
-    cotacaoDolar = valor;
-    atualizarPrecos();
-  }
-});
-
-// 3. let: o texto depende do total, então é decidido abaixo
-let mensagem;
-if (totalDeProjetos === 0) {
-  mensagem = 'Nenhum tênis publicado ainda';
-} else if (totalDeProjetos === 1) {
-  mensagem = '1 tênis publicado';
-} else {
-  mensagem = `${totalDeProjetos} tênis publicados`;
-}
-
-// 4. Escrevendo na página
-document.querySelector('#contador').textContent = mensagem;
-document.querySelector('#ano').textContent = anoAtual;
-
-// 5. Registro para depuração
-console.log(`[${NOME_DO_MURAL}] script carregado`);
-console.table({ totalDeProjetos, anoAtual, mensagem });
 
