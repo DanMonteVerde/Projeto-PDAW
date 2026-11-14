@@ -52,6 +52,13 @@ function renderizarTenis() {
         return categoriaCorreta && buscaCorreta;
     });
 
+    const ordem = document.getElementById("ordenar").value;
+    if (ordem === "menor") {
+        filtrados.sort((a, b) => a.preco - b.preco);
+    } else if (ordem === "maior") {
+        filtrados.sort((a, b) => b.preco - a.preco);
+    }
+
     galeria.innerHTML = filtrados.map(item => `
         <article class="card">
             <div class="capa">
@@ -129,6 +136,8 @@ galeria.addEventListener("click", function(evento) {
         renderizarTenis();
     }
 });
+
+document.getElementById("ordenar").addEventListener("change", renderizarTenis);
 
 console.log(`[${NOME_DO_MURAL}] script carregado`);
 console.table({ totalDeTenis: tenis.length, anoAtual });
