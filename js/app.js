@@ -115,6 +115,21 @@ document.querySelectorAll(".filtro").forEach(botao => {
     });
 });
 
+// Faz a barra de busca filtrar enquanto digita
+campoBusca.addEventListener("input", function() {
+    renderizarTenis();
+});
+
+// Faz o botão Excluir remover o tênis do array e atualizar a tela
+galeria.addEventListener("click", function(evento) {
+    if (evento.target.classList.contains("excluir")) {
+        const id = Number(evento.target.dataset.id);
+        tenis = tenis.filter(item => item.id !== id);
+        salvar();
+        renderizarTenis();
+    }
+});
+
 console.log(`[${NOME_DO_MURAL}] script carregado`);
 console.table({ totalDeTenis: tenis.length, anoAtual });
 
