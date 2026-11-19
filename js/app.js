@@ -37,6 +37,7 @@ const galeria = document.querySelector(".galeria");
 const campoBusca = document.querySelector(".busca");
 
 let categoriaAtual = "todos";
+let idEditando = null;
 
 function renderizarTenis() {
     const busca = campoBusca.value.toLowerCase();
@@ -76,6 +77,10 @@ function renderizarTenis() {
             </div>
 
             <footer class="rodape-card">
+                <button class="editar" data-id="${item.id}" type="button">
+                    Editar
+                </button>
+
                 <button class="excluir" data-id="${item.id}" type="button">
                     Excluir
                 </button>
@@ -90,8 +95,7 @@ function renderizarTenis() {
 document.getElementById("formTenis").addEventListener("submit", function(evento) {
     evento.preventDefault();
 
-    const novoTenis = {
-        id: Date.now(),
+    const dadosTenis = {
         nome: document.getElementById("nome").value,
         marca: document.getElementById("marca").value,
         preco: Number(document.getElementById("preco").value),
@@ -100,12 +104,55 @@ document.getElementById("formTenis").addEventListener("submit", function(evento)
         imagem: document.getElementById("imagem").value
     };
 
-    tenis.push(novoTenis);
+    if (idEditando !== null) {
+        const indice = tenis.findIndex(item => item.id === idEditando);
+
+        tenis[indice] = {
+            ...tenis[indice],
+            ...dadosTenis
+        };
+
+        idEditando = null;
+
+        document.getElementById("btnSalvar").textContent = "Publicar tênis";
+        document.getElementById("btnCancelar").hidden = true;
+
+    } else {
+        const novoTenis = {
+            id: Date.now(),
+            ...dadosTenis
+        };
+
+        tenis.push(novoTenis);
+    }
+
     salvar();
     renderizarTenis();
 
     this.reset();
 });
+
+function editarTenis(id) {
+    const item = tenis.find(tenis => tenis.id === id);
+
+    if (!item) return;
+
+    document.getElementById("nome").value = item.nome;
+    document.getElementById("marca").value = item.marca;
+    document.getElementById("preco").value = item.preco;
+    document.getElementById("tamanho").value = item.tamanho;
+    document.getElementById("categoria").value = item.categoria;
+    document.getElementById("imagem").value = item.imagem;
+
+    idEditando = id;
+
+    document.getElementById("btnSalvar").textContent = "Salvar alterações";
+    document.getElementById("btnCancelar").hidden = false;
+
+    document.getElementById("formTenis").scrollIntoView({
+        behavior: "smooth"
+    });
+}
 
 document.querySelector("#ano").textContent = anoAtual;
 
@@ -127,11 +174,19 @@ campoBusca.addEventListener("input", function() {
     renderizarTenis();
 });
 
-// Faz o botão Excluir remover o tênis do array e atualizar a tela
 galeria.addEventListener("click", function(evento) {
+
+    const id = Number(evento.target.dataset.id);
+
+    // Editar tênis
+    if (evento.target.classList.contains("editar")) {
+        editarTenis(id);
+    }
+
+    // Excluir tênis
     if (evento.target.classList.contains("excluir")) {
-        const id = Number(evento.target.dataset.id);
         tenis = tenis.filter(item => item.id !== id);
+
         salvar();
         renderizarTenis();
     }
@@ -141,5 +196,16 @@ document.getElementById("ordenar").addEventListener("change", renderizarTenis);
 
 console.log(`[${NOME_DO_MURAL}] script carregado`);
 console.table({ totalDeTenis: tenis.length, anoAtual });
+
+document.getElementById("btnCancelar").addEventListener("click", function() {
+
+    idEditando = null;
+
+    document.getElementById("formTenis").reset();
+
+    document.getElementById("btnSalvar").textContent = "Publicar tênis";
+    this.hidden = true;
+
+});
 
 
