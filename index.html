@@ -32,6 +32,45 @@
             <option value="maior">Maior preço</option>
         </select>
     </nav>
+        <form id="formTenis">
+            <input type="text" id="nome" placeholder="Nome do tênis" required>
+            <input type="text" id="marca" placeholder="Marca do tênis" required>
+            <input type="number" id="preco" min="0.01" step="0.01" placeholder="Preço em reais" required>
+            <input type="number" id="tamanho" min="1" max="60" placeholder="Tamanho" required>
+
+            <select id="categoria" required>
+                <option value="">Selecione a categoria</option>
+                <option value="corrida">Corrida</option>
+                <option value="casual">Casual</option>
+                <option value="basquete">Basquete</option>
+            </select>
+
+            <input type="text" id="imagem" placeholder="Caminho da imagem (opcional)">
+
+            <button type="submit" id="btnSalvar">Publicar tênis</button>
+
+            <button type="button" id="btnCancelar" hidden>
+                Cancelar edição
+            </button>
+
+
+        </form>
+
+        <nav class="filtros" aria-label="Filtros do mural">
+            <button class="filtro ativo" type="button" data-categoria="todos">Todos</button>
+            <button class="filtro" type="button" data-categoria="corrida">Corrida</button>
+            <button class="filtro" type="button" data-categoria="casual">Casual</button>
+            <button class="filtro" type="button" data-categoria="basquete">Basquete</button>
+
+            <input class="busca" type="search" aria-label="Buscar tênis" placeholder="Buscar tênis">
+
+            <select id="ordenar" class="busca" aria-label="Ordenar tênis">
+                <option value="padrao">Ordenar: Padrão</option>
+                <option value="menor">Menor preço</option>
+                <option value="maior">Maior preço</option>
+            </select>
+        </nav>
+    </section>
 
     <main class="galeria" id="galeria">
     </main>

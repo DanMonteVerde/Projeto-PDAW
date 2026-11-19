@@ -249,3 +249,41 @@ body {
   background: #ef4444;
   color: #FFFFFF;
 }
+
+/* ---- Botão editar do card ---- */
+.editar {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #FF6B00;
+    background: #FFFFFF;
+    color: #FF6B00;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.editar:hover {
+    background: #FF6B00;
+    color: #FFFFFF;
+}
+
+/* Botão cancelar edição */
+#btnCancelar {
+    padding: 10px 16px;
+    border: 1px solid #737373;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #737373;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#btnCancelar:hover {
+    background: #737373;
+    color: #FFFFFF;
+}
+
+#btnCancelar[hidden] {
+    display: none;
+}
