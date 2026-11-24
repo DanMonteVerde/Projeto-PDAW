@@ -287,3 +287,21 @@ body {
 #btnCancelar[hidden] {
     display: none;
 }
+
+.btn-favorito {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #FF6B00;
+  background: #FFFFFF;
+  color: #FF6B00;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-favorito.ativo,
+.btn-favorito:hover {
+  background: #FF6B00;
+  color: #FFFFFF;
+}

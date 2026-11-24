@@ -33,6 +33,13 @@ function salvar(){
   localStorage.setItem(CHAVE, JSON.stringify(tenis));
 }
 
+const CHAVE_FAV = "vitrine_favoritos";
+let favoritos = JSON.parse(localStorage.getItem(CHAVE_FAV)) || [];
+
+function salvarFavoritos() {
+    localStorage.setItem(CHAVE_FAV, JSON.stringify(favoritos));
+}
+
 const galeria = document.querySelector(".galeria");
 const campoBusca = document.querySelector(".busca");
 
@@ -43,7 +50,9 @@ function renderizarTenis() {
 
     const filtrados = tenis.filter(item => {
         const categoriaCorreta =
-            categoriaAtual === "todos" || item.categoria === categoriaAtual;
+            categoriaAtual === "todos" ||
+            (categoriaAtual === "favoritos" && favoritos.includes(item.id)) ||
+            item.categoria === categoriaAtual;
 
         const buscaCorreta =
             item.nome.toLowerCase().includes(busca) ||
@@ -59,12 +68,15 @@ function renderizarTenis() {
         filtrados.sort((a, b) => b.preco - a.preco);
     }
 
-    galeria.innerHTML = filtrados.map(item => `
-        <article class="card">
+    galeria.innerHTML = filtrados.map(item => {
+        const ehFavorito = favoritos.includes(item.id);
+
+        return `
+        <article class="card" data-id="${item.id}" style="cursor: pointer;">
             <div class="capa">
                 ${item.imagem
-                    ? `<img src="${item.imagem}" alt="${item.nome}">`
-                    : `<div>Sem imagem</div>`}
+                ? `<img src="${item.imagem}" alt="${item.nome}" onerror="this.parentElement.innerHTML='<div>Sem imagem</div>'">`
+                : `<div>Sem imagem</div>`}
             </div>
 
             <div class="corpo">
@@ -72,19 +84,20 @@ function renderizarTenis() {
                 <p class="marca">${item.marca}</p>
                 <p class="preco">R$ ${item.preco.toFixed(2).replace(".", ",")}</p>
                 <p class="tamanho">Tamanho: ${item.tamanho}</p>
-                <p class="categoria">${item.categoria}</p>
             </div>
 
             <footer class="rodape-card">
-                <button class="excluir" data-id="${item.id}" type="button">
-                    Excluir
+                <span class="categoria">${item.categoria}</span>
+                <button class="btn-favorito ${ehFavorito ? "ativo" : ""}" data-id="${item.id}" type="button" aria-label="Favoritar">
+                    ${ehFavorito ? "♥ Favoritado" : "♡ Favoritar"}
                 </button>
             </footer>
         </article>
-    `).join("");
+    `;
+    }).join("");
 
     document.querySelector("#contador").textContent =
-        `${tenis.length} tênis publicados`;
+        `Exibindo ${filtrados.length} de ${tenis.length} tênis`;
 }
 
 
@@ -108,12 +121,17 @@ campoBusca.addEventListener("input", function() {
     renderizarTenis();
 });
 
-// Faz o botão Excluir remover o tênis do array e atualizar a tela
+
 galeria.addEventListener("click", function(evento) {
-    if (evento.target.classList.contains("excluir")) {
-        const id = Number(evento.target.dataset.id);
-        tenis = tenis.filter(item => item.id !== id);
-        salvar();
+    const btnFav = evento.target.closest(".btn-favorito");
+    if (btnFav) {
+        const id = Number(btnFav.dataset.id);
+        if (favoritos.includes(id)) {
+            favoritos = favoritos.filter(favId => favId !== id);
+        } else {
+            favoritos.push(id);
+        }
+        salvarFavoritos();
         renderizarTenis();
     }
 });
