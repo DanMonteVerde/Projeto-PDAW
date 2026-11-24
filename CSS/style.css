@@ -305,3 +305,41 @@ body {
   background: #FF6B00;
   color: #FFFFFF;
 }
+
+dialog#modalTenis {
+  border: none;
+  border-radius: 16px;
+  padding: 0;
+  max-width: 480px;
+  width: 92%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+dialog#modalTenis::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.modal-corpo {
+  position: relative;
+  background: #FFFFFF;
+  padding: 16px;
+}
+
+.fechar-modal {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: none;
+  background: #F5F5F5;
+  color: #171717;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.fechar-modal:hover {
+  background: #FF6B00;
+  color: #FFFFFF;
+}

@@ -43,6 +43,9 @@ function salvarFavoritos() {
 const galeria = document.querySelector(".galeria");
 const campoBusca = document.querySelector(".busca");
 
+const modal = document.getElementById("modalTenis");
+const conteudoModal = document.getElementById("conteudoModal");
+
 let categoriaAtual = "todos";
 
 function renderizarTenis() {
@@ -123,6 +126,7 @@ campoBusca.addEventListener("input", function() {
 
 
 galeria.addEventListener("click", function(evento) {
+    // 1. Verifica se o clique foi no botão de favoritar
     const btnFav = evento.target.closest(".btn-favorito");
     if (btnFav) {
         const id = Number(btnFav.dataset.id);
@@ -133,6 +137,40 @@ galeria.addEventListener("click", function(evento) {
         }
         salvarFavoritos();
         renderizarTenis();
+        return; // Encerra aqui para não abrir o modal junto
+    }
+
+    // 2. Se não foi no botão, verifica se clicou no card para abrir o modal
+    const card = evento.target.closest(".card");
+    if (card) {
+        const id = Number(card.dataset.id);
+        const item = tenis.find(t => t.id === id);
+        if (!item) return;
+
+        conteudoModal.innerHTML = `
+            <div class="modal-corpo">
+                <button type="button" id="fecharModal" class="fechar-modal">✕</button>
+                <div class="capa" style="height: 320px;">
+                    ${item.imagem
+                        ? `<img src="${item.imagem}" alt="${item.nome}" onerror="this.parentElement.innerHTML='<div>Sem imagem</div>'">`
+                        : `<div>Sem imagem</div>`}
+                </div>
+                <div class="corpo">
+                    <h2 class="titulo" style="font-size: 1.5rem;">${item.nome}</h2>
+                    <p class="marca">${item.marca} • Categoria: ${item.categoria}</p>
+                    <p class="preco" style="font-size: 1.4rem; font-weight: bold;">R$ ${item.preco.toFixed(2).replace(".", ",")}</p>
+                    <p class="tamanho">Numeração disponível: <strong>${item.tamanho}</strong></p>
+                </div>
+            </div>
+        `;
+        modal.showModal();
+    }
+});
+
+
+modal.addEventListener("click", function(evento) {
+    if (evento.target === modal || evento.target.id === "fecharModal") {
+        modal.close();
     }
 });
 
