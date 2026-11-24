@@ -12,7 +12,7 @@
 
         <p><a href="index.html" class="link">← Voltar para a Vitrine</a></p>
 
-        <h2>Publicar novo tênis</h2>
+        <h2 id="tituloForm">Publicar novo tênis</h2>
 
         <form id="formTenis">
             <input type="text" id="nome" placeholder="Nome do tênis" required>
@@ -29,7 +29,8 @@
 
             <input type="text" id="imagem" placeholder="Caminho da imagem (opcional)">
 
-            <button type="submit">Publicar tênis</button>
+            <button type="submit" id="btnSubmit">Publicar tênis</button>
+            <button type="button" id="btnCancelar" hidden>Cancelar</button>
 
 
         </form>

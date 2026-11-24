@@ -18,6 +18,19 @@ if (!tenis) {
 const form = document.getElementById("formTenis");
 const galeriaAdm = document.getElementById("galeriaAdm");
 
+let idEmEdicao = null;
+const btnSubmit = document.getElementById("btnSubmit");
+const btnCancelar = document.getElementById("btnCancelar");
+const tituloForm = document.getElementById("tituloForm");
+
+function cancelarEdicao() {
+    idEmEdicao = null;
+    form.reset();
+    tituloForm.textContent = "Publicar novo tênis";
+    btnSubmit.textContent = "Publicar tênis";
+    btnCancelar.hidden = true;
+}
+
 function salvar() {
     localStorage.setItem(CHAVE, JSON.stringify(tenis));
 }
@@ -38,6 +51,7 @@ function renderizarAdmin() {
                 <p class="categoria">${item.categoria}</p>
             </div>
             <footer class="rodape-card">
+                <button class="editar" data-id="${item.id}" type="button">Editar</button>
                 <button class="excluir" data-id="${item.id}" type="button">Excluir</button>
             </footer>
         </article>
@@ -47,19 +61,25 @@ function renderizarAdmin() {
 form.addEventListener("submit", function(evento) {
     evento.preventDefault();
 
-    tenis.push({
-        id: Date.now(),
+    const dadosForm = {
         nome: document.getElementById("nome").value.trim(),
         marca: document.getElementById("marca").value.trim(),
         preco: Number(document.getElementById("preco").value),
         tamanho: Number(document.getElementById("tamanho").value),
         categoria: document.getElementById("categoria").value.toLowerCase(),
         imagem: document.getElementById("imagem").value.trim()
-    });
+    };
+
+    if (idEmEdicao !== null) {
+        tenis = tenis.map(item => item.id === idEmEdicao ? { id: idEmEdicao, ...dadosForm } : item);
+        cancelarEdicao();
+    } else {
+        tenis.push({ id: Date.now(), ...dadosForm });
+        this.reset();
+    }
 
     salvar();
     renderizarAdmin();
-    this.reset();
 });
 
 galeriaAdm.addEventListener("click", function(evento) {
@@ -69,6 +89,27 @@ galeriaAdm.addEventListener("click", function(evento) {
         salvar();
         renderizarAdmin();
     }
+
+    if (evento.target.classList.contains("editar")) {
+    const id = Number(evento.target.dataset.id);
+    const alvo = tenis.find(item => item.id === id);
+    if (!alvo) return;
+
+    idEmEdicao = id;
+    document.getElementById("nome").value = alvo.nome;
+    document.getElementById("marca").value = alvo.marca;
+    document.getElementById("preco").value = alvo.preco;
+    document.getElementById("tamanho").value = alvo.tamanho;
+    document.getElementById("categoria").value = alvo.categoria;
+    document.getElementById("imagem").value = alvo.imagem;
+
+    tituloForm.textContent = `Editando: ${alvo.nome}`;
+    btnSubmit.textContent = "Salvar alterações";
+    btnCancelar.hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
 });
+
+btnCancelar.addEventListener("click", cancelarEdicao);
 
 renderizarAdmin();
