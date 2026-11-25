@@ -50,6 +50,7 @@ let categoriaAtual = "todos";
 
 function renderizarTenis() {
     const busca = campoBusca.value.toLowerCase();
+    const marcaSelecionada = document.getElementById("filtroMarca").value;
 
     const filtrados = tenis.filter(item => {
         const categoriaCorreta =
@@ -61,7 +62,11 @@ function renderizarTenis() {
             item.nome.toLowerCase().includes(busca) ||
             item.marca.toLowerCase().includes(busca);
 
-        return categoriaCorreta && buscaCorreta;
+        const marcaCorreta =
+    marcaSelecionada === "todas" ||
+    item.marca.toLowerCase() === marcaSelecionada.toLowerCase();
+
+return categoriaCorreta && buscaCorreta && marcaCorreta;
     });
 
     const ordem = document.getElementById("ordenar").value;
@@ -175,6 +180,7 @@ modal.addEventListener("click", function(evento) {
 });
 
 document.getElementById("ordenar").addEventListener("change", renderizarTenis);
+document.getElementById("filtroMarca").addEventListener("change", renderizarTenis);
 
 console.log(`[${NOME_DO_MURAL}] script carregado`);
 console.table({ totalDeTenis: tenis.length, anoAtual });
