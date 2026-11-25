@@ -343,3 +343,45 @@ dialog#modalTenis::backdrop {
   background: #FF6B00;
   color: #FFFFFF;
 }
+
+.decoracao {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;   /* não atrapalha cliques */
+    overflow: hidden;
+}
+
+.decoracao img {
+    position: absolute;
+    top: -160px;
+    width: 110px;
+    opacity: 0.22;
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
+    animation-name: tenisCaindo;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes tenisCaindo {
+    from {
+        transform: translateY(0) rotate(-10deg);
+    }
+    to {
+        transform: translateY(calc(100vh + 320px)) rotate(350deg);
+    }
+}
+
+/* Esconde em telas pequenas, onde a decoração atrapalharia a leitura */
+@media (max-width: 1000px) {
+    .decoracao {
+        display: none;
+    }
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+    .decoracao img {
+        animation: none;
+    }
+}
