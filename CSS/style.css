@@ -411,3 +411,112 @@ dialog#modalTenis::backdrop {
     visibility: visible;
     transform: translateY(0);
 }
+
+.btn-tema {
+    padding: 8px 14px;
+    border: 1px solid #999;
+    border-radius: 8px;
+    background: #fff;
+    color: #222;
+    cursor: pointer;
+}
+
+/* Tema escuro */
+body.tema-escuro {
+    background: #121212;
+    color: #eee;
+}
+
+body.tema-escuro .card,
+body.tema-escuro dialog {
+    background: #1e1e1e;
+    color: #eee;
+    border-color: #333;
+}
+
+body.tema-escuro .busca,
+body.tema-escuro .btn-tema,
+body.tema-escuro .filtro {
+    background: #2a2a2a;
+    color: #eee;
+    border-color: #444;
+}
+
+body.tema-escuro .filtro.ativo {
+    background: #eee;
+    color: #111;
+}
+
+body.tema-escuro .btn-topo {
+    background: #eee;
+    color: #111;
+}
+
+body.tema-escuro .marca,
+body.tema-escuro .tamanho,
+body.tema-escuro .categoria {
+    color: #aaa;
+}
+/* Modo escuro: força textos brancos */
+body.tema-escuro,
+body.tema-escuro h1,
+body.tema-escuro h2,
+body.tema-escuro h3,
+body.tema-escuro p,
+body.tema-escuro span,
+body.tema-escuro strong,
+body.tema-escuro label,
+body.tema-escuro a,
+body.tema-escuro .titulo,
+body.tema-escuro .preco,
+body.tema-escuro .contador,
+body.tema-escuro .marca,
+body.tema-escuro .tamanho,
+body.tema-escuro .categoria,
+body.tema-escuro .rodape p,
+body.tema-escuro .topo p,
+body.tema-escuro .modal-corpo p,
+body.tema-escuro dialog p,
+body.tema-escuro dialog h2 {
+    color: #ffffff !important;
+}
+
+/* Fundos das áreas de cabeçalho e rodapé, que podem estar claros */
+body.tema-escuro .topo,
+body.tema-escuro .faixa,
+body.tema-escuro .rodape {
+    background: #1a1a1a !important;
+}
+
+/* Ícones e textos dentro de botões e campos */
+body.tema-escuro button,
+body.tema-escuro input,
+body.tema-escuro select {
+    color: #ffffff !important;
+}
+
+body.tema-escuro .filtro.ativo {
+    color: #111111 !important;
+}
+/* Botão de favoritar no modo escuro */
+body.tema-escuro .btn-favorito {
+    background: #2a2a2a !important;
+    color: #ffffff !important;
+    border: 1px solid #555 !important;
+}
+
+/* Estado favoritado */
+body.tema-escuro .btn-favorito.ativo {
+    background: #7a1f2b !important;
+    color: #ffffff !important;
+    border-color: #a33a48 !important;
+}
+
+/* Hover, para o botão continuar visível ao passar o mouse */
+body.tema-escuro .btn-favorito:hover {
+    background: #3a3a3a !important;
+}
+
+body.tema-escuro .btn-favorito.ativo:hover {
+    background: #8f2634 !important;
+}

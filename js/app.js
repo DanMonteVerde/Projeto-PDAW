@@ -195,3 +195,19 @@ btnTopo.addEventListener("click", function() {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
+const btnTema = document.getElementById("btnTema");
+const CHAVE_TEMA = "vitrine_tema";
+
+function aplicarTema(escuro) {
+    document.body.classList.toggle("tema-escuro", escuro);
+    btnTema.textContent = escuro ? "☀️ Modo claro" : "🌙 Modo escuro";
+}
+
+// Restaura a preferência salva
+aplicarTema(localStorage.getItem(CHAVE_TEMA) === "escuro");
+
+btnTema.addEventListener("click", function() {
+    const escuro = !document.body.classList.contains("tema-escuro");
+    aplicarTema(escuro);
+    localStorage.setItem(CHAVE_TEMA, escuro ? "escuro" : "claro");
+});
