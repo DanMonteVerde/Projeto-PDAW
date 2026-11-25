@@ -185,4 +185,13 @@ document.getElementById("filtroMarca").addEventListener("change", renderizarTeni
 console.log(`[${NOME_DO_MURAL}] script carregado`);
 console.table({ totalDeTenis: tenis.length, anoAtual });
 
+const btnTopo = document.getElementById("btnTopo");
+
+window.addEventListener("scroll", function() {
+    btnTopo.classList.toggle("visivel", window.scrollY > 300);
+}, { passive: true });
+
+btnTopo.addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
