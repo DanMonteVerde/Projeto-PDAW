@@ -5,7 +5,8 @@ import {
     addDoc,
     onSnapshot,
     doc,
-    updateDoc
+    updateDoc,
+    deleteDoc
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 
 let tenis = [];
@@ -47,8 +48,8 @@ function renderizarAdmin() {
                 <p class="categoria">${item.categoria}</p>
             </div>
             <footer class="rodape-card">
-                <button class="editar" data-id="${item.id}" type="button">Editar</button>
-                <button class="excluir" data-id="${item.id}" type="button">Excluir</button>
+                <button class="editar" data-id="${item.firestoreId}" type="button">Editar</button>
+                <button class="excluir" data-id="${item.firestoreId}" type="button">Excluir</button>
             </footer>
         </article>
     `).join("");
@@ -68,11 +69,15 @@ form.addEventListener("submit", async function(evento) {
     };
 
     try {
-        await addDoc(colecaoTenis, dadosForm);
+        if (idEmEdicao === null) {
+            await addDoc(colecaoTenis, dadosForm);
+            console.log("Tênis cadastrado com sucesso!");
+        } else {
+            await updateDoc(doc(db, "tenis", idEmEdicao), dadosForm);
+            console.log("Tênis atualizado com sucesso!");
+        }
 
-        form.reset();
-
-        console.log("Tênis cadastrado com sucesso!");
+        cancelarEdicao();
 
     } catch (erro) {
         console.error("Erro ao cadastrar tênis:", erro);
@@ -118,6 +123,20 @@ galeriaAdm.addEventListener("click", function(evento) {
         tituloForm.textContent = "Editar tênis";
         btnSubmit.textContent = "Salvar alterações";
         btnCancelar.hidden = false;
+    }
+
+    if (evento.target.classList.contains("excluir")) {
+        const id = evento.target.dataset.id;
+
+        if (confirm("Deseja realmente excluir este tênis?")) {
+            deleteDoc(doc(db, "tenis", id))
+                .then(() => {
+                    console.log("Tênis excluído com sucesso!");
+                })
+                .catch((erro) => {
+                    console.error("Erro ao excluir tênis:", erro);
+                });
+        }
     }
 });
 
