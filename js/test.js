@@ -3,7 +3,9 @@ import { db } from "./firebase.js";
 import {
     collection,
     addDoc,
-    onSnapshot
+    onSnapshot,
+    doc,
+    updateDoc
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 
 let tenis = [];
@@ -27,9 +29,7 @@ function cancelarEdicao() {
     btnCancelar.hidden = true;
 }
 
-function salvar() {
-    localStorage.setItem(CHAVE, JSON.stringify(tenis));
-}
+
 
 function renderizarAdmin() {
     galeriaAdm.innerHTML = tenis.map(item => `
@@ -54,10 +54,11 @@ function renderizarAdmin() {
     `).join("");
 }
 
-form.addEventListener("submit", function(evento) {
+form.addEventListener("submit", async function(evento) {
     evento.preventDefault();
 
     const dadosForm = {
+        id: Date.now(),
         nome: document.getElementById("nome").value.trim(),
         marca: document.getElementById("marca").value.trim(),
         preco: Number(document.getElementById("preco").value),
@@ -66,46 +67,34 @@ form.addEventListener("submit", function(evento) {
         imagem: document.getElementById("imagem").value.trim()
     };
 
-    if (idEmEdicao !== null) {
-        tenis = tenis.map(item => item.id === idEmEdicao ? { id: idEmEdicao, ...dadosForm } : item);
-        cancelarEdicao();
-    } else {
-        tenis.push({ id: Date.now(), ...dadosForm });
-        this.reset();
-    }
+    try {
+        await addDoc(colecaoTenis, dadosForm);
 
-    salvar();
+        form.reset();
+
+        console.log("Tênis cadastrado com sucesso!");
+
+    } catch (erro) {
+        console.error("Erro ao cadastrar tênis:", erro);
+    }
+});
+
+onSnapshot(colecaoTenis, (snapshot) => {
+    tenis = snapshot.docs.map((documento) => {
+        return {
+            ...documento.data(),
+            firestoreId: documento.id
+        };
+    });
+
     renderizarAdmin();
+
+    console.log("Dados do painel administrativo atualizados.");
+    console.table(tenis);
+
+}, (erro) => {
+    console.error("Erro ao carregar tênis:", erro);
 });
 
-galeriaAdm.addEventListener("click", function(evento) {
-    if (evento.target.classList.contains("excluir")) {
-        const id = Number(evento.target.dataset.id);
-        tenis = tenis.filter(item => item.id !== id);
-        salvar();
-        renderizarAdmin();
-    }
 
-    if (evento.target.classList.contains("editar")) {
-    const id = Number(evento.target.dataset.id);
-    const alvo = tenis.find(item => item.id === id);
-    if (!alvo) return;
 
-    idEmEdicao = id;
-    document.getElementById("nome").value = alvo.nome;
-    document.getElementById("marca").value = alvo.marca;
-    document.getElementById("preco").value = alvo.preco;
-    document.getElementById("tamanho").value = alvo.tamanho;
-    document.getElementById("categoria").value = alvo.categoria;
-    document.getElementById("imagem").value = alvo.imagem;
-
-    tituloForm.textContent = `Editando: ${alvo.nome}`;
-    btnSubmit.textContent = "Salvar alterações";
-    btnCancelar.hidden = false;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-});
-
-btnCancelar.addEventListener("click", cancelarEdicao);
-
-renderizarAdmin();
