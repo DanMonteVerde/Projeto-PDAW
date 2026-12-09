@@ -96,5 +96,30 @@ onSnapshot(colecaoTenis, (snapshot) => {
     console.error("Erro ao carregar tênis:", erro);
 });
 
+galeriaAdm.addEventListener("click", function(evento) {
+    if (evento.target.classList.contains("editar")) {
+        const id = evento.target.dataset.id;
+
+        const item = tenis.find(
+            item => item.firestoreId === id
+        );
+
+        if (!item) return;
+
+        idEmEdicao = id;
+
+        document.getElementById("nome").value = item.nome;
+        document.getElementById("marca").value = item.marca;
+        document.getElementById("preco").value = item.preco;
+        document.getElementById("tamanho").value = item.tamanho;
+        document.getElementById("categoria").value = item.categoria;
+        document.getElementById("imagem").value = item.imagem || "";
+
+        tituloForm.textContent = "Editar tênis";
+        btnSubmit.textContent = "Salvar alterações";
+        btnCancelar.hidden = false;
+    }
+});
+
 
 
