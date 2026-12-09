@@ -4,7 +4,7 @@
 
 Catálogo web interativo desenvolvido para a disciplina de **PDAW 1 (2026)**, com vitrine pública sincronizada em tempo real e painel administrativo integrado ao **Firebase Cloud Firestore**.
 
-![Tela inicial](docs/img/Captura%20de%20tela%202026-10-07%20214516.png)
+LINK FIREBASE: https://pdaw-a921f.web.app/index.html
 
 ## ✨ Funcionalidades
 
