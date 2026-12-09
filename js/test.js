@@ -1,24 +1,20 @@
-const CHAVE = "vitrine_tenis";
+import { db } from "./firebase.js";
 
-const tenisIniciais = [
-    { id: 1, nome: "Nike Dunk", marca: "Nike", preco: 150, tamanho: 42, categoria: "casual", imagem: "docs/img/DunkPanda.png" },
-    { id: 2, nome: "Adidas Samba", marca: "Adidas", preco: 200, tamanho: 42, categoria: "casual", imagem: "docs/img/samba.png" },
-    { id: 3, nome: "New Balance 550", marca: "New Balance", preco: 250, tamanho: 42, categoria: "casual", imagem: "docs/img/NB550.png" },
-    { id: 4, nome: "Adidas Campus", marca: "Adidas", preco: 100, tamanho: 42, categoria: "casual", imagem: "docs/img/adidascampus.png" },
-    { id: 5, nome: "Nike SB 58", marca: "Nike", preco: 350, tamanho: 42, categoria: "casual", imagem: "docs/img/nikeb58.png" },
-    { id: 6, nome: "Jordan 4", marca: "Jordan", preco: 400, tamanho: 42, categoria: "basquete", imagem: "docs/img/jordan4.png" }
-];
+import {
+    collection,
+    addDoc,
+    onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 
-let tenis = JSON.parse(localStorage.getItem(CHAVE));
-if (!tenis) {
-    tenis = tenisIniciais;
-    salvar();
-}
+let tenis = [];
+
+const colecaoTenis = collection(db, "tenis");
 
 const form = document.getElementById("formTenis");
 const galeriaAdm = document.getElementById("galeriaAdm");
 
 let idEmEdicao = null;
+
 const btnSubmit = document.getElementById("btnSubmit");
 const btnCancelar = document.getElementById("btnCancelar");
 const tituloForm = document.getElementById("tituloForm");
