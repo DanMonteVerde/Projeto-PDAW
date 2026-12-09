@@ -2,6 +2,33 @@
 // Carregado com defer: quando este código roda, o HTML já está pronto.
 
 // 1. Constantes: valores que não mudam durante a execução
+import { db } from "./firebase.js";
+import {
+  collection, addDoc, updateDoc, deleteDoc, doc,
+  onSnapshot, query, orderBy, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
+
+let tenis = [];
+
+const colecaoTenis = collection(db, "tenis");
+
+onSnapshot(colecaoTenis, (snapshot) => {
+    tenis = snapshot.docs.map((documento) => {
+        return {
+            id: Number(documento.data().id),
+            ...documento.data()
+        };
+    });
+
+    renderizarTenis();
+
+    console.log("Tênis carregados do Firestore:");
+    console.table(tenis);
+
+}, (erro) => {
+    console.error("Erro ao carregar tênis:", erro);
+});
+
 const NOME_DO_MURAL = 'Mural da Turma';
 const anoAtual = new Date().getFullYear();
 
