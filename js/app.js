@@ -5,33 +5,6 @@
 const NOME_DO_MURAL = 'Mural da Turma';
 const anoAtual = new Date().getFullYear();
 
-const CHAVE = "vitrine_tenis";
-
-const tenisIniciais = [
-    { id: 1, nome: "Nike Dunk", marca: "Nike", preco: 150, tamanho: 42, categoria: "casual", imagem: "docs/img/DunkPanda.png" },
-    { id: 2, nome: "Adidas Samba", marca: "Adidas", preco: 200, tamanho: 42, categoria: "casual", imagem: "docs/img/samba.png" },
-    { id: 3, nome: "New Balance 550", marca: "New Balance", preco: 250, tamanho: 42, categoria: "casual", imagem: "docs/img/NB550.png" },
-    { id: 4, nome: "Adidas Campus", marca: "Adidas", preco: 100, tamanho: 42, categoria: "casual", imagem: "docs/img/adidascampus.png" },
-    { id: 5, nome: "Nike SB 58", marca: "Nike", preco: 350, tamanho: 42, categoria: "casual", imagem: "docs/img/nikeb58.png" },
-    { id: 6, nome: "Jordan 4", marca: "Jordan", preco: 400, tamanho: 42, categoria: "basquete", imagem: "docs/img/jordan4.png" }
-];
-
-let tenis;
-
-try {
-    tenis = JSON.parse(localStorage.getItem(CHAVE));
-} catch (erro) {
-    tenis = null;
-}
-if (tenis === null) {
-    tenis = tenisIniciais;
-    salvar();
-}
-
-
-function salvar(){
-  localStorage.setItem(CHAVE, JSON.stringify(tenis));
-}
 
 const CHAVE_FAV = "vitrine_favoritos";
 let favoritos = JSON.parse(localStorage.getItem(CHAVE_FAV)) || [];
